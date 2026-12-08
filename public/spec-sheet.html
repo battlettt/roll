@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROLL — Rev 0.4 Engineering Specification Sheet</title>
+    <style>
+      :root {
+        --ink: #121417;
+        --muted: #4b525c;
+        --line: #d4d7dc;
+        --accent: #c95712;
+        --paper: #ffffff;
+        --tint: #f5f4f0;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 28px;
+        background: #e9e8e3;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, 'DM Sans', 'Segoe UI', sans-serif;
+        line-height: 1.48;
+      }
+      .sheet {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--paper);
+        padding: 36px 42px;
+        border: 1px solid #cfcdc6;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+      }
+      .toolbar {
+        max-width: 860px;
+        margin: 0 auto 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .toolbar button, .toolbar a {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        padding: 8px 14px;
+        border-radius: 4px;
+        border: 1px solid #121417;
+        background: #121417;
+        color: #ffffff;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .toolbar a {
+        background: transparent;
+        color: #121417;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-bottom: 2px solid var(--ink);
+        padding-bottom: 14px;
+        margin-bottom: 20px;
+      }
+      .brand {
+        font-size: 34px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1;
+      }
+      .subtitle {
+        font-size: 13px;
+        color: var(--accent);
+        font-weight: 600;
+        margin-top: 4px;
+      }
+      .meta {
+        text-align: right;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .notice {
+        background: var(--tint);
+        border-left: 3px solid var(--accent);
+        padding: 10px 14px;
+        font-size: 12.5px;
+        margin-bottom: 20px;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+        margin: 0 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--line);
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12.5px;
+        margin-bottom: 18px;
+      }
+      th, td {
+        text-align: left;
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+      th {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        width: 34%;
+      }
+      .bom-table th { width: auto; }
+      .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-align: right; }
+      footer {
+        border-top: 1px solid var(--line);
+        padding-top: 10px;
+        display: flex;
+        justify-content: space-between;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
+        color: var(--muted);
+      }
+      @media print {
+        body { background: #fff; padding: 0; }
+        .toolbar { display: none; }
+        .sheet { border: 0; box-shadow: none; padding: 0; max-width: none; }
+      }
+      @media (max-width: 680px) {
+        .grid-2 { grid-template-columns: 1fr; }
+        .sheet { padding: 22px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <a href="./">← Back to ROLL Site</a>
+      <button type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+
+    <article class="sheet">
+      <header>
+        <div>
+          <div class="brand">ROLL</div>
+          <div class="subtitle">Self-Contained Digital Film Cartridge for Mechanical 35mm Cameras</div>
+        </div>
+        <div class="meta">
+          <div>ENGINEERING SPEC SHEET · REV 0.4</div>
+          <div>ISO 1007 ENVELOPE STUDY</div>
+          <div>github.com/battlettt/roll</div>
+        </div>
+      </header>
+
+      <div class="notice">
+        <strong>Concept Status Disclosure:</strong> ROLL is currently in Phase 0 (Concept &amp; Engineering
+        Design Package). Zero hardware units are shipping and no payments are collected. Figures below are
+        engineering design targets prepared for Phase 1 benchtop optical and shutter-sync validation.
+      </div>
+
+      <h2>01 / Core Hardware Targets</h2>
+      <table>
+        <tbody>
+          <tr><th>Target Sensor (Rev 1)</th><td>24 MP BSI APS-C CMOS (23.5 × 15.6 mm, 1.5× crop, 3.76 µm pitch); Full-Frame 36 × 24 mm on Rev 2 roadmap</td></tr>
+          <tr><th>Output Format</th><td>12-bit / 14-bit lossless-compressed RAW DNG + optional embedded film-LUT preview JPEG</td></tr>
+          <tr><th>Dynamic Range / ISO</th><td>12.5+ EV target · Native ISO 100 – 6400 (DX contact pattern or companion app override)</td></tr>
+          <tr><th>Shutter Synchronization</th><td>4-point perimeter optical curtain-edge photodiodes (&lt; 80 µs wake) + optional hot-shoe X-sync beacon for leaf shutters &amp; Bulb</td></tr>
+          <tr><th>Advance Detection</th><td>48-slot internal optical quadrature spool encoder (mechanical wind-lever arming)</td></tr>
+          <tr><th>Storage Media</th><td>Removable push-push microSDXC UHS-II bay (up to 1 TB · ~18,000 RAW DNG frames)</td></tr>
+          <tr><th>Integrated Power</th><td>Internal 14430-HV 750 mAh (2.89 Wh) Li-Ion cell · 220–280 RAW frames/charge · &lt; 1.8 mW deep sleep · USB-C magnetic dock</td></tr>
+          <tr><th>Wireless Link</th><td>BLE 5.3 (control, telemetry, GPS EXIF) + Wi-Fi 6 2.4 GHz Direct (RAW transfer) via PEEK dielectric base window</td></tr>
+          <tr><th>Mechanical Envelope</th><td>Canister Ø25.2 × 47.2 mm (ISO 1007) · CNC Mg-Ti optical sled 44.0 × 34.8 × 1.85 mm · ±0.05 mm rail registration · 52 g target mass</td></tr>
+        </tbody>
+      </table>
+
+      <div class="grid-2">
+        <div>
+          <h2>02 / Z-Axis Sled Stack-Up (1.85 mm)</h2>
+          <table>
+            <tbody>
+              <tr><th>Inner Rail Datum</th><td>0.00 mm (emulsion reference plane)</td></tr>
+              <tr><th>AR Cover Glass</th><td>0.50 mm (n = 1.52, Δz = -0.17 mm)</td></tr>
+              <tr><th>Air Seal + CMOS Die</th><td>0.67 mm (thinned COB / LGA package)</td></tr>
+              <tr><th>Mg-Ti Carrier + Ribs</th><td>0.66 mm (pressure-plate preload)</td></tr>
+              <tr><th>Net Optical Error</th><td>±0.045 mm (3σ infinity-focus target)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div>
+          <h2>03 / Target Camera Benchmark Tiers</h2>
+          <table>
+            <tbody>
+              <tr><th>Verified Envelope</th><td>Nikon FM2/FE2/F3, Canon AE-1/F-1, Pentax K1000/MX, Olympus OM-1/OM-2n, Minolta X-700/SRT-101, Contax RTS II, Yashica FX-3</td></tr>
+              <tr><th>Adapter / Guide</th><td>Leica M6/M4-P/M2/M3 (insertion jig), Canonet QL17 GIII (leaf mode)</td></tr>
+              <tr><th>Not Supported</th><td>Motorized auto-load P&amp;S, Contax RTS III (vacuum plate), half-frame</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h2>04 / Subsystem BOM Target Model (USD, Ex-NRE)</h2>
+      <table class="bom-table">
+        <thead>
+          <tr>
+            <th>Subsystem</th>
+            <th class="num">Proto (10)</th>
+            <th class="num">Pilot (1,000)</th>
+            <th class="num">Scale (5,000)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>24 MP BSI APS-C CMOS Sensor Module + AR Glass</td><td class="num">$210</td><td class="num">$64</td><td class="num">$48</td></tr>
+          <tr><td>ISP SoC, 512 MB LPDDR4, BLE/Wi-Fi SiP &amp; 6L Rigid-Flex PCB</td><td class="num">$95</td><td class="num">$38</td><td class="num">$26</td></tr>
+          <tr><td>CNC 6061-T6 Clamshell, Mg-Ti 1.85 mm Sled &amp; Brass Hub</td><td class="num">$140</td><td class="num">$32</td><td class="num">$18</td></tr>
+          <tr><td>14430-HV 750 mAh Cell, BMS, PMIC &amp; Magnetic USB-C Dock</td><td class="num">$42</td><td class="num">$16</td><td class="num">$11</td></tr>
+          <tr><td>Curtain Photodiodes, Optical Encoder, microSDXC Bay &amp; PEEK Ring</td><td class="num">$38</td><td class="num">$12</td><td class="num">$8</td></tr>
+          <tr><td>SMT Assembly, ±0.05 mm Collimator Cal &amp; Packaging</td><td class="num">$115</td><td class="num">$16</td><td class="num">$11</td></tr>
+          <tr><td><strong>Estimated Landed Unit BOM Total (Est. NRE ~$95k · Target Retail $399–$449)</strong></td><td class="num"><strong>$640</strong></td><td class="num"><strong>$178</strong></td><td class="num"><strong>$122</strong></td></tr>
+        </tbody>
+      </table>
+
+      <footer>
+        <span>ROLL CONCEPT ENGINEERING PACKAGE · REV 0.4</span>
+        <span>BY MARCEL (GITHUB.COM/BATTLETTT/ROLL)</span>
+      </footer>
+    </article>
+  </body>
+</html>

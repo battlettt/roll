@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ROLL — Digital Film Cartridge for Mechanical 35mm Cameras</title>
+    <meta
+      name="description"
+      content="ROLL is a self-contained digital film cartridge concept and hardware engineering package for mechanical 35mm cameras. Integrated APS-C sensor sled, battery, microSDXC, and wireless link—zero external bricks."
+    />
+    <meta name="theme-color" content="#08090b" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#cartridge">Skip to interactive cartridge</a>
+
+    <!-- Atmospheric procedural silver-halide film grain layer -->
+    <div class="film-grain" aria-hidden="true"></div>
+
+    <!-- Minimal top navigation -->
+    <header class="site-header" id="top">
+      <div class="header-inner">
+        <a href="#top" class="brand-mark" aria-label="ROLL Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>ROLL</span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="#cartridge">Cartridge</a>
+          <a href="#how-it-works">Workflow</a>
+          <a href="#architecture">Engineering</a>
+          <a href="#compatibility">Cameras</a>
+          <a href="#specs">Specs</a>
+          <a href="#bom">Roadmap</a>
+        </nav>
+        <div class="header-actions">
+          <a href="#waitlist" class="nav-cta">Join Waitlist</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+            aria-label="Toggle navigation menu"
+          >
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+        <a href="#cartridge">3D Cartridge</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#architecture">Engineering</a>
+        <a href="#compatibility">Camera Finder</a>
+        <a href="#specs">Specifications</a>
+        <a href="#bom">BOM &amp; Roadmap</a>
+        <a href="#faq">FAQ &amp; Docs</a>
+        <a href="#waitlist" class="mobile-nav-cta">Join Concept Waitlist</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ===============================================================
+           HERO — Single full-bleed darkroom composition, brand dominant,
+           zero card clutter, zero floating stickers on hero media.
+           =============================================================== -->
+      <section class="hero" aria-label="ROLL Introduction">
+        <div class="hero-backdrop" aria-hidden="true">
+          <div class="hero-safelight"></div>
+          <div class="hero-vignette"></div>
+          <!-- Subtle mechanical shutter-iris & film-gate optical motif -->
+          <svg
+            class="hero-shutter-motif"
+            viewBox="0 0 900 900"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <g class="iris-ring-outer" stroke="rgba(232,230,224,0.11)" stroke-width="1">
+              <circle cx="450" cy="450" r="395" />
+              <circle cx="450" cy="450" r="340" stroke-dasharray="4 10" />
+              <circle cx="450" cy="450" r="248" stroke="rgba(232,116,42,0.22)" />
+            </g>
+            <!-- 6 mechanical shutter blades forming an aperture iris -->
+            <g class="iris-blades" stroke="rgba(232,230,224,0.14)" stroke-width="1">
+              <path d="M450 55 L695 290 L570 355 Z" fill="rgba(18,20,24,0.52)" />
+              <path d="M792 252 L710 580 L570 495 Z" fill="rgba(15,17,21,0.58)" />
+              <path d="M792 648 L475 742 L450 580 Z" fill="rgba(18,20,24,0.52)" />
+              <path d="M450 845 L205 610 L330 545 Z" fill="rgba(15,17,21,0.58)" />
+              <path d="M108 648 L190 320 L330 405 Z" fill="rgba(18,20,24,0.52)" />
+              <path d="M108 252 L425 158 L450 320 Z" fill="rgba(15,17,21,0.58)" />
+            </g>
+            <!-- 36x24mm + APS-C focal-plane registration ticks -->
+            <g stroke="rgba(232,116,42,0.34)" stroke-width="1.2">
+              <rect x="270" y="330" width="360" height="240" stroke="rgba(232,230,224,0.12)" />
+              <rect x="332" y="372" width="236" height="156" stroke-dasharray="6 6" />
+              <line x1="450" y1="305" x2="450" y2="335" />
+              <line x1="450" y1="565" x2="450" y2="595" />
+              <line x1="245" y1="450" x2="275" y2="450" />
+              <line x1="625" y1="450" x2="655" y2="450" />
+            </g>
+          </svg>
+        </div>
+
+        <div class="hero-content">
+          <div class="hero-brand-lockup">
+            <h1 class="hero-wordmark">ROLL</h1>
+            <p class="hero-headline">Digital film for mechanical 35mm cameras.</p>
+            <p class="hero-support">
+              Drops straight into your existing film chamber—integrated APS-C sensor sled,
+              internal battery, microSDXC, and wireless link, with zero external bricks and
+              zero modification to your camera.
+            </p>
+            <div class="hero-actions">
+              <a href="#cartridge" class="btn btn-primary">Explore the cartridge</a>
+              <a href="#waitlist" class="btn btn-ghost">Join the waitlist</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-footer-bar">
+          <span class="mono-label">CONCEPT &amp; ENGINEERING PACKAGE — REV 0.4 — PRE-PROTOTYPE</span>
+          <a href="#cartridge" class="scroll-cue mono-label">
+            <span>SCROLL TO INSPECT 3D ASSEMBLY</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           INTERACTIVE 3D CARTRIDGE WORKBENCH
+           Scroll-driven + manually scrubbable Three.js explode explorer
+           =============================================================== -->
+      <section class="workbench-track" id="cartridge" aria-label="Interactive 3D Cartridge Explorer">
+        <div class="workbench-sticky">
+          <div class="workbench-header">
+            <div class="section-kicker mono-label">01 / INTERACTIVE HARDWARE ASSEMBLY</div>
+            <div class="workbench-title-row">
+              <h2>Inside the Ø25.4 mm envelope.</h2>
+              <p class="workbench-hint">
+                Scroll to separate assemblies, drag to orbit, or click any component to inspect its engineering role.
+              </p>
+            </div>
+          </div>
+
+          <div class="workbench-grid">
+            <!-- 3D Viewport -->
+            <div class="viewer-stage">
+              <div class="viewer-reticle reticle-tl" aria-hidden="true"></div>
+              <div class="viewer-reticle reticle-tr" aria-hidden="true"></div>
+              <div class="viewer-reticle reticle-bl" aria-hidden="true"></div>
+              <div class="viewer-reticle reticle-br" aria-hidden="true"></div>
+
+              <div
+                class="viewer-canvas-host"
+                id="cartridgeViewport"
+                role="application"
+                aria-label="Interactive 3D model of the ROLL digital film cartridge"
+              ></div>
+
+              <!-- Top-left minimal view presets -->
+              <div class="viewer-presets" role="group" aria-label="Camera view presets">
+                <button type="button" class="preset-btn is-active" data-preset="assembled">
+                  Assembled
+                </button>
+                <button type="button" class="preset-btn" data-preset="exploded">Exploded</button>
+                <button type="button" class="preset-btn" data-preset="sensor">Sensor Gate</button>
+                <button type="button" class="preset-btn" data-preset="top">Top Cutaway</button>
+              </div>
+
+              <!-- Top-right subtle zoom/reset controls -->
+              <div class="viewer-cam-tools" role="group" aria-label="Camera zoom controls">
+                <button type="button" id="zoomInBtn" title="Zoom in" aria-label="Zoom in">+</button>
+                <button type="button" id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">−</button>
+                <button type="button" id="resetCamBtn" title="Reset view" aria-label="Reset camera">
+                  ↺
+                </button>
+              </div>
+
+              <!-- Bottom scrub & explode controller -->
+              <div class="viewer-controls">
+                <button type="button" id="explodeToggleBtn" class="btn-explode-toggle">
+                  Explode Parts
+                </button>
+                <label class="explode-slider-wrap" for="explodeSlider">
+                  <span class="mono-label">SEPARATION</span>
+                  <input
+                    id="explodeSlider"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="0"
+                    step="1"
+                    aria-label="Cartridge explode separation percentage"
+                  />
+                  <span class="mono-label explode-pct" id="explodePct">0%</span>
+                </label>
+                <button
+                  type="button"
+                  id="scrollSyncBtn"
+                  class="btn-scroll-sync is-active"
+                  title="Sync separation to page scroll"
+                >
+                  Scroll Sync: ON
+                </button>
+              </div>
+            </div>
+
+            <!-- Right Engineering Inspector & Subsystem Ledger -->
+            <aside class="inspector-panel" aria-label="Subsystem inspector">
+              <div class="inspector-head">
+                <span class="mono-label">SUBSYSTEM LEDGER (6 MODULES)</span>
+                <button type="button" class="clear-selection-btn" id="clearPartBtn" hidden>
+                  Clear focus
+                </button>
+              </div>
+
+              <div class="part-list" id="partList" role="list">
+                <!-- Populated by src/main.js -->
+              </div>
+
+              <div class="part-detail-card" id="partDetailCard" aria-live="polite">
+                <!-- Populated dynamically when a part is selected or overview shown -->
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           HOW IT WORKS — 5 tactile mechanical steps
+           =============================================================== -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker mono-label">02 / MECHANICAL WORKFLOW</span>
+            <h2>Keeps every lever, click, and shutter curtain.</h2>
+            <p class="section-lead">
+              No rear screen glued to your door. No tripod-mounted battery pack. ROLL behaves like a
+              roll of 135 film until you pull the microSD card or sync over Wi-Fi.
+            </p>
+          </div>
+
+          <ol class="workflow-grid">
+            <li class="workflow-step reveal">
+              <div class="frame-index mono-label">01A</div>
+              <h3>Drop In &amp; Seat</h3>
+              <p>
+                Open your 35mm camera back, place ROLL into the supply chamber, and lay the 1.85 mm
+                sensor sled across the inner film rails. Close the door—the factory pressure plate
+                holds registration automatically.
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <div class="frame-index mono-label">02A</div>
+              <h3>Wind to Arm</h3>
+              <p>
+                Pull the mechanical film-advance lever. ROLL’s internal optical spool encoder senses
+                the advance stroke, increments the digital frame counter, and arms the curtain trigger.
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <div class="frame-index mono-label">03A</div>
+              <h3>Focus &amp; Meter</h3>
+              <p>
+                Compose through your optical viewfinder using vintage glass. Set aperture on the lens
+                barrel and shutter speed on the camera dial—no menus between your eye and the subject.
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <div class="frame-index mono-label">04A</div>
+              <h3>Optical Shutter Sync</h3>
+              <p>
+                Press the shutter release. Perimeter curtain-edge photodiodes detect the opening
+                curtain in under 80 µs, capture a 12-bit RAW DNG directly to microSDXC, and drop back
+                into deep sleep.
+              </p>
+            </li>
+            <li class="workflow-step reveal">
+              <div class="frame-index mono-label">05A</div>
+              <h3>Transfer &amp; Recharge</h3>
+              <p>
+                Pull RAW files wirelessly over Wi-Fi 6 Direct via the companion app, or pop ROLL out
+                to read the microSDXC card and drop the canister onto its magnetic USB-C dock.
+              </p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           ENGINEERING CHALLENGES SOLVED — Honest hardware architecture
+           =============================================================== -->
+      <section class="section section-tinted" id="architecture">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker mono-label">03 / ENGINEERING ARCHITECTURE</span>
+            <h2>Hard physics, addressed up front.</h2>
+            <p class="section-lead">
+              Digital film cartridges have failed for two decades on flange focus, shutter latency,
+              and heat inside a sealed metal box. Here is ROLL’s Rev 0.4 design answer for each.
+            </p>
+          </div>
+
+          <div class="challenges-grid">
+            <article class="challenge-card reveal">
+              <div class="challenge-meta mono-label">CHALLENGE 01 · OPTICS</div>
+              <h3>±0.05 mm Flange Focal Registration</h3>
+              <p>
+                35mm lenses expect the emulsion plane within tens of microns of the inner guide rails.
+                ROLL indexes its CNC magnesium-titanium sled directly off the camera’s milled inner
+                film rails—never the loose back door—while a 1.85 mm total stack height clears factory
+                pressure plates without shimming.
+              </p>
+              <div class="challenge-metric">
+                <span>Sled Thickness</span>
+                <strong class="mono-val">1.85 mm max</strong>
+              </div>
+            </article>
+
+            <article class="challenge-card reveal">
+              <div class="challenge-meta mono-label">CHALLENGE 02 · TIMING</div>
+              <h3>Zero-Mod Optical Curtain Sync</h3>
+              <p>
+                Instead of requiring fragile PC-sync cables, four ultra-fast photodiodes sit flush in
+                the sled perimeter outside the APS-C active area. When the mechanical first curtain
+                opens, the light edge wakes the sensor in &lt; 80 µs. An optional clip-on hot-shoe
+                X-sync beacon covers total-darkness Bulb shots and leaf shutters.
+              </p>
+              <div class="challenge-metric">
+                <span>Wake-to-Capture</span>
+                <strong class="mono-val">&lt; 80 µs target</strong>
+              </div>
+            </article>
+
+            <article class="challenge-card reveal">
+              <div class="challenge-meta mono-label">CHALLENGE 03 · POWER &amp; RF</div>
+              <h3>Thermal &amp; RF Inside Ø25.4 mm Metal</h3>
+              <p>
+                Continuous live-view kills batteries and creates thermal dark-current noise inside a
+                closed camera. ROLL stays in &lt; 1.8 mW sleep between frames, waking only for the
+                exposure + DNG write burst. A glass-filled PEEK dielectric ring in the lower cap lets
+                2.4 GHz BLE and Wi-Fi escape the aluminum shell cleanly.
+              </p>
+              <div class="challenge-metric">
+                <span>Standby Draw</span>
+                <strong class="mono-val">&lt; 1.8 mW target</strong>
+              </div>
+            </article>
+
+            <article class="challenge-card reveal">
+              <div class="challenge-meta mono-label">CHALLENGE 04 · SENSOR ROADMAP</div>
+              <h3>Why APS-C First, Full-Frame on Rev 2</h3>
+              <p>
+                A 36 × 24 mm full-frame die plus bond wires leaves almost zero structural frame wall
+                inside a 35 mm gate and drives pilot BOM past $480. Rev 1 targets a proven 24 MP
+                APS-C BSI CMOS (1.5× crop) that fits a rigid 1.85 mm sled at a realistic ~$178 pilot
+                BOM—while reserving Full-Frame for Rev 2 stacked-die packaging.
+              </p>
+              <div class="challenge-metric">
+                <span>Rev 1 / Rev 2</span>
+                <strong class="mono-val">APS-C → FF 36×24</strong>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           SPECIFICATIONS & ENGINEERING DELIVERABLES
+           =============================================================== -->
+      <section class="section" id="specs">
+        <div class="container">
+          <div class="section-header-split reveal">
+            <div>
+              <span class="section-kicker mono-label">04 / TECHNICAL SPECIFICATION (REV 0.4 TARGET)</span>
+              <h2>Built to ISO 1007 tolerances.</h2>
+            </div>
+            <div class="spec-downloads">
+              <a href="./spec-sheet.html" target="_blank" rel="noopener" class="btn btn-primary">
+                Printable Spec Sheet
+              </a>
+              <a href="./cad/roll-envelope.json" download class="btn btn-ghost">
+                Envelope JSON
+              </a>
+              <a href="./cad/roll-cartridge.scad" download class="btn btn-ghost">
+                OpenSCAD Model
+              </a>
+            </div>
+          </div>
+
+          <div class="spec-grid reveal">
+            <div class="spec-row">
+              <span class="spec-key">Target Sensor (Rev 1)</span>
+              <span class="spec-val">24 MP BSI APS-C CMOS (23.5 × 15.6 mm, 1.5× crop, 3.76 µm pitch)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Rev 2 Roadmap Sensor</span>
+              <span class="spec-val">36 × 24 mm Full-Frame stacked BSI CMOS (mechanical feasibility tracked)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Image Pipeline &amp; Output</span>
+              <span class="spec-val">12-bit / 14-bit RAW DNG + optional embedded monochrome/color film-LUT preview JPEG</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Dynamic Range &amp; ISO Band</span>
+              <span class="spec-val">12.5+ EV target · Native ISO 100 – 6400 (base ISO selectable via app or DX override)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Shutter Synchronization</span>
+              <span class="spec-val">4-point optical curtain-edge photodiode array (&lt; 80 µs) + optional hot-shoe X-sync micro-beacon</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Supported Shutter Speeds</span>
+              <span class="spec-val">1/2000s – 4s focal-plane optical sync; Bulb &amp; leaf shutters via X-sync beacon</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Storage Media</span>
+              <span class="spec-val">Removable microSDXC UHS-II bay (up to 1 TB · ~18,000 RAW DNG frames)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Battery &amp; Endurance</span>
+              <span class="spec-val">Integrated 14430-HV 750 mAh (2.89 Wh) Li-Ion · 220–280 RAW shots/charge · Magnetic USB-C dock</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Wireless Connectivity</span>
+              <span class="spec-val">BLE 5.3 (control, frame counter, ISO, GPS tag) + Wi-Fi 6 2.4 GHz Direct (RAW transfer)</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Mechanical Envelope &amp; Mass</span>
+              <span class="spec-val">Canister Ø25.4 × 47.5 mm (ISO 1007) · Sled 44.0 × 35.0 × 1.85 mm · Target mass 52 g</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-key">Engineering Status</span>
+              <span class="spec-val status-amber">Phase 0 Concept &amp; CAD Design Package — Not yet in manufacturing</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           INTERACTIVE CAMERA COMPATIBILITY FINDER
+           =============================================================== -->
+      <section class="section section-tinted" id="compatibility">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker mono-label">05 / CAMERA COMPATIBILITY MATRIX</span>
+            <h2>Check your 35mm body.</h2>
+            <p class="section-lead">
+              Select a mechanical 35mm camera below to inspect film-channel clearance, shutter sync
+              mode, winding behavior, and viewfinder framing notes from our mechanical envelope study.
+            </p>
+          </div>
+
+          <div class="compat-shell reveal">
+            <div class="compat-controls">
+              <div class="compat-search-wrap">
+                <label for="cameraSearch" class="sr-only">Search camera brand or model</label>
+                <input
+                  type="search"
+                  id="cameraSearch"
+                  placeholder="Filter by body (e.g. Nikon FM2, Leica M6, Canon AE-1)..."
+                  autocomplete="off"
+                />
+              </div>
+              <div class="compat-filters" role="group" aria-label="Filter by compatibility tier">
+                <button type="button" class="filter-chip is-active" data-tier="all">All Bodies</button>
+                <button type="button" class="filter-chip" data-tier="verified">Verified Envelope</button>
+                <button type="button" class="filter-chip" data-tier="adapter">Adapter / Guide</button>
+                <button type="button" class="filter-chip" data-tier="limited">Limited</button>
+              </div>
+            </div>
+
+            <div class="compat-grid">
+              <div class="compat-list" id="cameraList" role="listbox" aria-label="35mm camera list">
+                <!-- Populated by src/main.js -->
+              </div>
+
+              <div class="compat-detail" id="cameraDetail" aria-live="polite">
+                <!-- Populated by src/main.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           HONEST COMPARISON TABLE
+           =============================================================== -->
+      <section class="section" id="comparison">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker mono-label">06 / HONEST POSITIONING</span>
+            <h2>How ROLL compares.</h2>
+            <p class="section-lead">
+              Every shooting medium carries real trade-offs. ROLL is designed for photographers who
+              love mechanical 35mm ergonomics without bolting a plastic camera brick onto the bottom.
+            </p>
+          </div>
+
+          <div class="table-scroll reveal">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col" class="col-roll">ROLL (Concept Target)</th>
+                  <th scope="col">35mm Film + Lab</th>
+                  <th scope="col">External-Pack Digital Back</th>
+                  <th scope="col">Modern Mirrorless + Adapter</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">External Bulk</th>
+                  <td class="col-roll"><strong>Zero.</strong> Fully enclosed inside film chamber</td>
+                  <td><strong>Zero.</strong> Native canister</td>
+                  <td>External bottom brick + tethered screen/grip</td>
+                  <td>Replaces the entire vintage camera body</td>
+                </tr>
+                <tr>
+                  <th scope="row">Original Mechanical Feel</th>
+                  <td class="col-roll">Preserves real viewfinder, wind lever, and shutter</td>
+                  <td>100% authentic analog benchmark</td>
+                  <td>Partially altered balance &amp; door latch</td>
+                  <td>EVF + electronic shutter; vintage glass only</td>
+                </tr>
+                <tr>
+                  <th scope="row">Reversibility to Film</th>
+                  <td class="col-roll">&lt; 15 seconds, zero modification</td>
+                  <td>Always film</td>
+                  <td>Requires swapping back door or mounting plate</td>
+                  <td>Not applicable</td>
+                </tr>
+                <tr>
+                  <th scope="row">Cost per 1,000 Frames</th>
+                  <td class="col-roll">~$0 recurring after hardware (~$399–$449 target)</td>
+                  <td>~$650–$950 (film stock + dev + high-res scans)</td>
+                  <td>~$0 recurring after ~$600–$800 kit</td>
+                  <td>~$0 recurring after $1,200–$3,500 body</td>
+                </tr>
+                <tr>
+                  <th scope="row">Sensor Format</th>
+                  <td class="col-roll">APS-C (1.5× crop) Rev 1 · FF Rev 2 roadmap</td>
+                  <td>Full 36 × 24 mm silver halide</td>
+                  <td>Micro Four Thirds or APS-C (varies by model)</td>
+                  <td>Full-Frame 36 × 24 mm available today</td>
+                </tr>
+                <tr>
+                  <th scope="row">Availability Today</th>
+                  <td class="col-roll status-amber">Concept / Engineering Package (Rev 0.4)</td>
+                  <td>Available everywhere today</td>
+                  <td>Limited indie batches shipping</td>
+                  <td>Widely available today</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           BOM SUMMARY & ENGINEERING ROADMAP
+           =============================================================== -->
+      <section class="section section-tinted" id="bom">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker mono-label">07 / UNIT ECONOMICS &amp; ROADMAP</span>
+            <h2>Transparent BOM &amp; build plan.</h2>
+            <p class="section-lead">
+              Hardware credibility starts with real component math. Below is our subsystem cost model
+              from benchtop prototypes to a 1,000-unit pilot run, paired with our staged validation gates.
+            </p>
+          </div>
+
+          <div class="bom-layout reveal">
+            <div class="bom-panel">
+              <div class="bom-summary-bar">
+                <div>
+                  <span class="mono-label">PILOT BOM TARGET (1,000 UNITS)</span>
+                  <div class="bom-headline-num">$178 <span class="bom-sub">ex-NRE</span></div>
+                </div>
+                <div>
+                  <span class="mono-label">TARGET INDIE RETAIL</span>
+                  <div class="bom-headline-num">$399–$449</div>
+                </div>
+                <div>
+                  <span class="mono-label">EST. TOOLING &amp; CERT NRE</span>
+                  <div class="bom-headline-num">~$95k</div>
+                </div>
+              </div>
+
+              <div class="table-scroll">
+                <table class="bom-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Subsystem</th>
+                      <th scope="col">Key Components</th>
+                      <th scope="col">Proto (10)</th>
+                      <th scope="col">Pilot (1k)</th>
+                      <th scope="col">Scale (5k)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="bomTableBody">
+                    <!-- Populated by src/main.js -->
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row" colspan="2">Estimated Landed Unit BOM Total</th>
+                      <td class="mono-val">$640</td>
+                      <td class="mono-val bom-highlight">$178</td>
+                      <td class="mono-val">$122</td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <div class="roadmap-panel">
+              <span class="mono-label">DEVELOPMENT STAGES</span>
+              <ol class="roadmap-list">
+                <li class="roadmap-item is-current">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-body">
+                    <div class="roadmap-tag mono-label">PHASE 0 · CURRENT</div>
+                    <h3>Concept &amp; Engineering Package</h3>
+                    <p>
+                      ISO 1007 mechanical CAD envelope, ±0.05 mm stack-up tolerance analysis, BOM
+                      cost model, camera fit study, and public concept validation.
+                    </p>
+                  </div>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-body">
+                    <div class="roadmap-tag mono-label">PHASE 1 · NEXT</div>
+                    <h3>Benchtop Optical &amp; Sync Rig</h3>
+                    <p>
+                      Validate &lt; 80 µs curtain-edge photodiode trigger latency across Nikon FM2 and
+                      Canon AE-1 shutters, plus infinity-focus collimator tests on a 1.85 mm sled.
+                    </p>
+                  </div>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-body">
+                    <div class="roadmap-tag mono-label">PHASE 2</div>
+                    <h3>EVT Functional Cartridge</h3>
+                    <p>
+                      First self-contained rigid-flex PCB + 14430-HV battery + microSDXC inside CNC
+                      shell. Field beta with 25 analog photographers across 10 camera models.
+                    </p>
+                  </div>
+                </li>
+                <li class="roadmap-item">
+                  <div class="roadmap-dot"></div>
+                  <div class="roadmap-body">
+                    <div class="roadmap-tag mono-label">PHASE 3</div>
+                    <h3>DVT, Certification &amp; Pilot Run</h3>
+                    <p>
+                      FCC/CE RF compliance, UN38.3 battery transport certification, optical flatness
+                      test jig, and initial 1,000-unit numbered Founders batch.
+                    </p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           FAQ & OPEN ENGINEERING DOCS / PRESS KIT
+           =============================================================== -->
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="faq-docs-grid">
+            <div class="faq-col reveal">
+              <span class="section-kicker mono-label">08 / FREQUENT QUESTIONS</span>
+              <h2>Straight answers.</h2>
+              <div class="faq-list" id="faqList">
+                <!-- Populated by src/main.js -->
+              </div>
+            </div>
+
+            <div class="docs-col reveal">
+              <span class="section-kicker mono-label">ENGINEERING PACKAGE &amp; PRESS KIT</span>
+              <h2>Read the full dossier.</h2>
+              <p class="docs-intro">
+                Every claim on this page is backed by an open design document in the repository.
+                Inspect the mechanical tolerances, electrical power tree, and go-to-market plan directly.
+              </p>
+
+              <div class="docs-list">
+                <a href="./docs/PRD.md" target="_blank" rel="noopener" class="doc-link">
+                  <span class="mono-label">DOC-01</span>
+                  <strong>Product Requirements (PRD.md)</strong>
+                  <span>Personas, user stories, optical targets &amp; non-goals</span>
+                </a>
+                <a href="./docs/MECHANICAL.md" target="_blank" rel="noopener" class="doc-link">
+                  <span class="mono-label">DOC-02</span>
+                  <strong>Mechanical Envelope (MECHANICAL.md)</strong>
+                  <span>ISO 1007 cassette vs gate tolerances &amp; thermal paths</span>
+                </a>
+                <a href="./docs/ELECTRONICS.md" target="_blank" rel="noopener" class="doc-link">
+                  <span class="mono-label">DOC-03</span>
+                  <strong>Electronics &amp; Sync (ELECTRONICS.md)</strong>
+                  <span>CSI-2 sensor, sleep power tree, optical sync &amp; RF window</span>
+                </a>
+                <a href="./docs/BOM.md" target="_blank" rel="noopener" class="doc-link">
+                  <span class="mono-label">DOC-04</span>
+                  <strong>Bill of Materials (BOM.md)</strong>
+                  <span>Component pricing across 10 / 1k / 5k tiers &amp; NRE</span>
+                </a>
+                <a href="./docs/COMPATIBILITY.md" target="_blank" rel="noopener" class="doc-link">
+                  <span class="mono-label">DOC-05</span>
+                  <strong>Camera Fit Study (COMPATIBILITY.md)</strong>
+                  <span>Channel clearances, pressure plates &amp; leaf shutters</span>
+                </a>
+                <a href="./docs/GO-TO-MARKET.md" target="_blank" rel="noopener" class="doc-link">
+                  <span class="mono-label">DOC-06</span>
+                  <strong>Go-To-Market (GO-TO-MARKET.md)</strong>
+                  <span>Indie hardware launch, beta program &amp; certifications</span>
+                </a>
+              </div>
+
+              <div class="press-strip">
+                <span class="mono-label">PRESS &amp; CAD KIT</span>
+                <div class="press-links">
+                  <a href="./spec-sheet.html" target="_blank" rel="noopener">One-Page Spec Sheet (Print/PDF)</a>
+                  <a href="./cad/roll-envelope.json" download>roll-envelope.json</a>
+                  <a href="./cad/roll-cartridge.scad" download>roll-cartridge.scad</a>
+                  <a href="https://github.com/battlettt/roll" target="_blank" rel="noopener">GitHub Repo ↗</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===============================================================
+           WAITLIST / CONCEPT PREORDER-INTEREST CTA
+           Honest local stub + mailto fallback, zero fake checkout
+           =============================================================== -->
+      <section class="section waitlist-section" id="waitlist">
+        <div class="container">
+          <div class="waitlist-box reveal">
+            <div class="waitlist-copy">
+              <span class="section-kicker mono-label">09 / CONCEPT INTEREST LIST</span>
+              <h2>Follow the build from CAD to EVT.</h2>
+              <p>
+                Tell us which 35mm camera sits on your shelf. We prioritize Phase 1 benchtop fit
+                validation around the bodies most requested by photographers.
+              </p>
+              <p class="honesty-note">
+                <strong>Concept status:</strong> ROLL is a hardware concept and open engineering
+                package. No payment is collected and no shipping units exist yet.
+              </p>
+            </div>
+
+            <form class="waitlist-form" id="waitlistForm" novalidate>
+              <div class="field">
+                <label for="waitlistEmail">Email address</label>
+                <input
+                  type="email"
+                  id="waitlistEmail"
+                  name="email"
+                  placeholder="you@darkroom.org"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="waitlistCamera">Primary 35mm camera body (optional)</label>
+                <input
+                  type="text"
+                  id="waitlistCamera"
+                  name="camera"
+                  placeholder="e.g., Nikon FM2n, Olympus OM-1, Leica M6"
+                />
+              </div>
+              <div class="waitlist-actions">
+                <button type="submit" class="btn btn-primary">Register Concept Interest</button>
+                <a
+                  href="mailto:roll-concept@example.com?subject=ROLL%20Digital%20Film%20Waitlist%20Interest&body=Primary%2035mm%20camera%20body%3A%20"
+                  id="mailtoFallback"
+                  class="btn btn-ghost"
+                >
+                  Send via Email
+                </a>
+              </div>
+              <div class="form-status" id="waitlistStatus" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-mark"><span class="brand-dot"></span>ROLL</span>
+          <p>
+            Digital film cartridge concept &amp; engineering package by Marcel
+            (<a href="https://github.com/battlettt/roll" target="_blank" rel="noopener">battlettt/roll</a>).
+          </p>
+        </div>
+        <div class="footer-meta mono-label">
+          <span>REV 0.4 · CONCEPT STAGE · NO SHIPPING UNITS</span>
+          <a href="#top">BACK TO TOP ↑</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

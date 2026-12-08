@@ -1,0 +1,18 @@
+{
+  "name": "roll-digital-film",
+  "version": "0.4.0",
+  "private": true,
+  "description": "ROLL — Self-contained digital film cartridge concept & engineering package for mechanical 35mm cameras.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && mkdir -p dist/cad dist/docs && cp -r cad/. dist/cad/ && cp -r docs/. dist/docs/",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

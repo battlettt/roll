@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "0.4.0",
+  "product": "ROLL Digital Film Cartridge",
+  "status": "Phase 0 Concept & Engineering Package (Pre-Prototype)",
+  "units": "millimeters",
+  "referenceStandard": "ISO 1007:2000 (135 Film Magazine)",
+  "canister": {
+    "outerDiameterMm": 25.2,
+    "iso1007MaxDiameterMm": 25.4,
+    "wallThicknessMm": 0.65,
+    "innerBoreDiameterMm": 23.9,
+    "bodyHeightMm": 47.2,
+    "iso1007MaxBodyHeightMm": 47.5,
+    "spindleProtrusionMm": 5.4,
+    "totalHeightWithSpindleMm": 52.6,
+    "spindleOuterDiameterMm": 11.2,
+    "throatProtrusionMm": 2.6,
+    "throatOpeningHeightMm": 35.6,
+    "material": "6061-T6 Bead-Blasted Anodized Aluminum (2-piece axial clamshell)",
+    "targetMassGrams": 14.2
+  },
+  "sensorSled": {
+    "lengthMm": 44.0,
+    "heightMm": 34.8,
+    "totalThicknessMm": 1.85,
+    "flangeRegistrationToleranceMm": 0.05,
+    "activeSensorWidthMm": 23.5,
+    "activeSensorHeightMm": 15.6,
+    "sensorFormat": "APS-C (1.5x crop vs 36x24mm)",
+    "coverGlassThicknessMm": 0.5,
+    "coverGlassRefractiveIndex": 1.52,
+    "opticalPathShiftMm": 0.171,
+    "photodiodeRingWidthMm": 26.5,
+    "photodiodeRingHeightMm": 18.0,
+    "material": "CNC Magnesium-Titanium Carrier + PEEK Glide Ribs",
+    "targetMassGrams": 9.8
+  },
+  "pcbStack": {
+    "widthMm": 11.2,
+    "heightMm": 36.5,
+    "stackedThicknessMm": 2.8,
+    "layerCount": 6,
+    "type": "HDI Rigid-Flex (100-ohm diff 4-lane MIPI CSI-2)",
+    "radialOffsetXMm": 4.2,
+    "targetMassGrams": 6.4
+  },
+  "batteryCell": {
+    "formFactor": "14430-HV Cylindrical Li-Ion",
+    "diameterMm": 14.0,
+    "heightMm": 40.0,
+    "nominalVoltageV": 3.85,
+    "capacityMah": 750,
+    "energyWh": 2.89,
+    "radialOffsetXMm": -4.6,
+    "targetMassGrams": 14.8
+  },
+  "microSdBayAndBase": {
+    "endCapDiameterMm": 24.8,
+    "endCapHeightMm": 6.2,
+    "peekRfWindowHeightMm": 1.4,
+    "chargingPadsCount": 4,
+    "mediaFormat": "microSDXC UHS-II push-push (up to 1 TB)",
+    "targetMassGrams": 3.9
+  },
+  "syncAndDriveHub": {
+    "encoderWheelDiameterMm": 18.4,
+    "encoderSlots": 48,
+    "turretHeightMm": 8.8,
+    "shutterWakeTargetUs": 80,
+    "targetMassGrams": 2.9
+  },
+  "totalTargetMassGrams": 52.0
+}
