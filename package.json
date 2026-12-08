@@ -1,8 +1,8 @@
 {
   "name": "roll-digital-film",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
-  "description": "ROLL — Self-contained digital film cartridge concept & engineering package for mechanical 35mm cameras.",
+  "description": "ROLL — Self-contained digital film cartridge concept. Phase 1 uses filmrail (K1000 DIY) as the open test mule.",
   "type": "module",
   "scripts": {
     "dev": "vite",

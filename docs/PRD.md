@@ -12,7 +12,7 @@ ROLL is a drop-in digital film cartridge designed to fit inside the native suppl
 
 Existing digital conversion kits (such as I'm Back external backs) require removing the original camera door, mounting a bulky tripod-plate electronics brick, and compromising the tactile ergonomics that make vintage SLRs and rangefinders worth shooting. ROLL moves the entire imaging pipeline—APS-C BSI CMOS sensor sled, rigid-flex ISP/wireless PCB, 750 mAh Li-Ion battery, microSDXC bay, and shutter synchronization—inside the standard ISO 1007 135-cassette envelope (`Ø25.4 × 47.5 mm`) plus a `1.85 mm` thin optical sled.
 
-> **Honesty Statement:** ROLL is currently in Phase 0 (Concept & Engineering Package). Zero units are shipping today, no hardware pre-orders are being charged, and all performance metrics below represent design targets for Phase 1–3 engineering validation.
+> **Honesty Statement:** ROLL’s Phase 0 concept package is published. Zero units are shipping; no pre-orders are charged. Phase 1 validation is underway via the open [filmrail](https://github.com/battlettt/filmrail) test mule (Pentax K1000 film-plane DIY). Specs below remain design targets until filmrail publishes measured sync and focus proofs.
 
 ---
 
@@ -84,6 +84,6 @@ ROLL does not require the companion app during shooting. When paired via BLE / W
 
 ## 8. Key Risks & Validation Gates
 
-1. **Optical Curtain-Edge False Triggers / Slow-Shutter Drift:** Validated in Phase 1 benchtop rig across Nikon FM2 (vertical titanium) and Canon AE-1 (horizontal cloth) shutters before committing to rigid-flex EVT tooling.
+1. **Optical Curtain-Edge False Triggers / Slow-Shutter Drift:** Validated first on the [filmrail](https://github.com/battlettt/filmrail) K1000 mule (horizontal cloth), then across Nikon FM2 (vertical titanium) and Canon AE-1 before committing to rigid-flex EVT tooling.
 2. **Pressure-Plate Pinching:** Validated across 12 physical camera bodies with feeler gauges and 3D-printed/CNC dummy sleds (`1.85 mm` vs `2.05–2.45 mm` measured channels).
 3. **Sensor Package Thickness Sourcing:** Requires early engagement with CMOS sensor distributors for COB / thin-LGA packaging (`≤ 1.15 mm` packaged die height including AR cover glass).

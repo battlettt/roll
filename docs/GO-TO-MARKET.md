@@ -21,16 +21,18 @@ The analog resurgence created millions of active mechanical 35mm camera owners�
 
 Digital film concepts suffer from deep community skepticism after years of vaporware announcements (e.g., historical digital film startups that promised full-frame magic and never shipped). ROLL's launch strategy deliberately inverts typical crowdfunding hype:
 
-### Stage 1: Open Engineering & Demand Validation (Current — Phase 0)
-- Publish full mechanical tolerances (`MECHANICAL.md`), optical sync physics (`ELECTRONICS.md`), honest BOM math (`BOM.md`), and interactive 3D CAD explorer upfront.
-- Collect non-binding waitlist signups **paired with users' primary 35mm camera models** so Phase 1 physical test rigs prioritize the highest-demand bodies (historically Nikon FM2/F3, Canon AE-1, Olympus OM-1, Pentax K1000, Leica M6).
+### Stage 1: Open Engineering & Demand Validation (Phase 0 — complete)
+- Published full mechanical tolerances (`MECHANICAL.md`), optical sync physics (`ELECTRONICS.md`), honest BOM math (`BOM.md`), and interactive 3D CAD explorer.
+- Collecting non-binding waitlist signups **paired with users' primary 35mm camera models** so physical fixtures prioritize demand (historically Nikon FM2/F3, Canon AE-1, Olympus OM-1, Pentax K1000, Leica M6).
 - **Zero money collected** during concept stage.
 
-### Stage 2: Build-in-Public Benchtop Devlog (Phase 1)
-- Publish raw, unretouched proof videos:
-  1. High-speed oscilloscope traces showing `< 80 µs` optical curtain-edge sync on a Nikon FM2 at `1/1000s`.
-  2. Real infinity-focus test chart shots (`50mm f/1.4` wide open at `∞`) through a `1.85 mm` sled to prove `±0.05 mm` flange registration works in physical glass, not just renders.
-  3. Unedited 12-bit DNG sample downloads so skeptics can inspect dynamic range, corner shading, and dark-current noise in Lightroom/Capture One themselves.
+### Stage 2: Build-in-Public Benchtop Devlog (Current — Phase 1)
+- **Test mule:** [filmrail](https://github.com/battlettt/filmrail) — open DIY digital film-plane build for a Pentax K1000 (cropped donor sensor on the rails, photodiode curtain timing, under-camera Pi/Pico box). Software and manuals are done; physical assembly and measured proofs are the Phase 1 work. filmrail is intentionally *not* a product cartridge: an external box is acceptable so we can iterate sync and focus without waiting for 135-envelope packaging.
+- Phase 1 success criteria (publish raw, unretouched):
+  1. Oscilloscope / photodiode traces of curtain open/close on the K1000 mule (then FM2 vertical titanium and AE-1 cloth as stretch bodies).
+  2. Infinity-focus test chart shots through the real film-plane sled (`filmrail fit` + shim procedure) proving registration in glass, not renders.
+  3. Unedited RAW / DNG sample downloads so skeptics can inspect dynamic range, corner shading, and dark-current noise themselves.
+- Only after those proofs: freeze ROLL sled thickness and sync topology for EVT tooling.
 
 ### Stage 3: Analog Creator Field Beta (Phase 2 — EVT)
 - Seed 20–25 EVT cartridges to respected, technically critical film photography YouTubers, camera repair technicians, and darkroom journalists (unpaid, unscripted reviews—let them try to break it on 10 different cameras).

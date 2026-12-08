@@ -310,7 +310,7 @@ export const BOM_ITEMS = [
 export const FAQ_ITEMS = [
   {
     q: 'Is ROLL shipping today, or is this a hardware concept?',
-    a: 'ROLL is currently in Phase 0: Concept & Engineering Design Package (Rev 0.4). Zero units are shipping, no money is being collected, and all performance specs are engineering targets backed by mechanical envelope CAD and component-level BOM modeling. Joining the waitlist simply registers interest for Phase 1 benchtop prototype updates.',
+    a: 'ROLL’s Phase 0 concept package (this site + engineering docs) is published. Zero units are shipping and no money is collected. Phase 1 uses filmrail — an open Pentax K1000 film-plane DIY with an external sync box — as the public test mule for curtain timing and flange focus. Specs here are still engineering targets until those measured proofs land. The waitlist registers interest for mule updates and later EVT.',
   },
   {
     q: 'Will ROLL damage or permanently modify my vintage 35mm camera?',

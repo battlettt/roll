@@ -1,7 +1,7 @@
 # ROLL — Digital Film Cartridge for Mechanical 35mm Cameras
 
-> **Status: Phase 0 — Product Concept & Engineering Design Package (Rev 0.4)**  
-> ROLL is an indie hardware concept and open engineering study. Zero units are shipping today and no payments are collected. All specifications represent engineering targets prepared for Phase 1 benchtop optical and shutter-sync validation.
+> **Status: Phase 0 package complete → entering Phase 1 (Rev 0.5)**  
+> ROLL remains a pre-shipping product concept: zero units for sale, no payments collected. The open engineering package (this repo + site) is published. **Phase 1 benchtop validation uses [filmrail](https://github.com/battlettt/filmrail) as the test mule** — a one-camera DIY film-plane sensor + external sync box on a Pentax K1000 that proves curtain timing and flange focus in public before any self-contained cartridge EVT.
 
 **Live Concept Site:** [https://battlettt.github.io/roll/](https://battlettt.github.io/roll/)  
 **Printable Spec Sheet:** [https://battlettt.github.io/roll/spec-sheet.html](https://battlettt.github.io/roll/spec-sheet.html)
